@@ -1,0 +1,17 @@
+nav {
+    background-color: grey;
+    padding: 10px;
+}
+
+ul {
+    list-style-type: none;
+}
+
+main {
+    padding: 10px;
+    background-color: forestgreen;
+}
+.base_content {
+    display: grid;
+    grid-template-columns: 30% 70%;
+}
