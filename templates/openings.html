@@ -1,5 +1,15 @@
 {% extends "base.html" %}
 
 {% block main %}
-    <p>asdhahbw</p>
+    <table>
+    {% for opening in openings %}
+    <tr>
+        {% for data in opening %}
+        <td>{{ data }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+    </table>
+
+
 {% endblock %}

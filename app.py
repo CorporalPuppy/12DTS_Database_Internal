@@ -3,7 +3,7 @@ import sqlite3
 from sqlite3 import Error
 
 app = Flask(__name__)
-
+DATABASE = 'Chess Openings'
 
 def create_connection(db_file):
     """
@@ -46,7 +46,9 @@ def render_home():  # put application's code here
 
 @app.route('/openings')
 def render_openings():
-    return render_template('openings.html')
+    query = "SELECT * FROM chess_openings"
+    openings = create_table(DATABASE, query)
+    return render_template('openings.html', openings=openings)
 
 
 @app.route('/about')

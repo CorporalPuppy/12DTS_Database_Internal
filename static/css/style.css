@@ -1,6 +1,32 @@
-#main {
-    padding: 1px 16px;
-    margin-left: 10%;
+header {
+    font-size: 40px;
+}
+
+footer {
+    background-color: orange;
+}
+
+.top_navigation {
+    background-color: green;
+    display: block;
+}
+
+.main_container {
+    border: 5px solid black;
+    height: 100%;
+    display: flex;
+}
+
+.sidebar {
+    width: 10%;
+    min-height: 100%;
+    background-color: red;
+}
+
+.content_container {
+    width: 90%;
+    height: 100%;
+    background-color: blue;
 }
 
 ul {
@@ -8,13 +34,11 @@ ul {
     /* keeps it to the left */
     margin: 0;
     padding: 0;
-    width: 10%;
-    background-color: lightgrey;
     position: fixed; /* Make it stick, even on scroll */
 }
 
 li a {
-    display: block; /* visibility */
+    display: block; /* the anchor tag will take the whole line */
     color: black;
     padding: 8px 16px;
     text-decoration: none; /* removes the underline in the link*/

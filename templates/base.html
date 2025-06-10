@@ -8,31 +8,36 @@
 </head>
 
 <body>
-    <ul>
-        <li>
-            <a href="/openings">Openings</a>
-        </li>
-        <li>
-            <a href="/about">About</a>
-        </li>
-    </ul>
-
-    <div id="main">
-        <header>
-            <h1>The Chess Index</h1>
-        </header>
-
-        <main>
-            {% block main %}
-            {% endblock %}
-        </main>
-
-        <footer>
-            Rusted Inc.
-        </footer>
+    <div class="top_navigation">
+        <header>The Chess Index</header>
     </div>
 
+    <div class="main_container">
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li>
+                        <a href="/openings">Openings</a>
+                    </li>
+                    <li>
+                        <a href="/about">About</a>
+                    </li>
+                </ul>
+            </nav>
 
+        </div>
+
+        <div class="content_container">
+            <main>
+                {% block main %}
+                {% endblock %}
+            </main>
+
+            <footer>
+                Rusted Inc.
+            </footer>
+        </div>
+    </div>
 
 </body>
 </html>
