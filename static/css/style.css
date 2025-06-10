@@ -1,17 +1,21 @@
-nav {
-    background-color: grey;
-    padding: 10px;
+#main {
+    padding: 1px 16px;
+    margin-left: 10%;
 }
 
 ul {
-    list-style-type: none;
+    list-style-type: none; /* removes the dots at the list*/
+    /* keeps it to the left */
+    margin: 0;
+    padding: 0;
+    width: 10%;
+    background-color: lightgrey;
+    position: fixed; /* Make it stick, even on scroll */
 }
 
-main {
-    padding: 10px;
-    background-color: forestgreen;
-}
-.base_content {
-    display: grid;
-    grid-template-columns: 30% 70%;
+li a {
+    display: block; /* visibility */
+    color: black;
+    padding: 8px 16px;
+    text-decoration: none; /* removes the underline in the link*/
 }
