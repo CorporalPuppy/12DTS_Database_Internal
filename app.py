@@ -5,6 +5,7 @@ from sqlite3 import Error
 app = Flask(__name__)
 DATABASE = 'Chess Openings'
 
+
 def create_connection(db_file):
     """
     Creates a connection (bridge) to the database specified by db_file
@@ -23,7 +24,7 @@ def create_table(database, query, field_parameters=''):
     """
     Creates a table following the query conditions in the database.
     :param database: contains the datasource we are connecting to
-    :param query: contains the instructions/conditions we are taking data from
+    :param query: contain the instructions/conditions we are taking data from
     :param field_parameters: if there are any special filters this will contain it
     :return:
     """
@@ -38,6 +39,7 @@ def create_table(database, query, field_parameters=''):
     table = cur.fetchall()
     con.close()
     return table
+
 
 @app.route('/')
 def render_home():  # put application's code here
