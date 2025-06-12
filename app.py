@@ -50,6 +50,11 @@ def render_home():  # put application's code here
 def render_openings():
     query = "SELECT * FROM chess_openings"
     openings = create_table(DATABASE, query)
+    for opening in range(len(openings)): #unpacks the list to 1 list composed of
+        for data in openings[opening]:
+            if  == 0:
+
+
     return render_template('openings.html', openings=openings)
 
 

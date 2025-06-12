@@ -34,4 +34,17 @@ footer {
 
 a {
     display: block;
+    list-style-type: none;
+}
+
+#dropdown_content a{
+    display: none;
+}
+
+a:hover {
+    background-color: white;
+}
+
+.dropdown_container:hover #dropdown_content a {
+    display: block;
 }
