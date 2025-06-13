@@ -1,19 +1,21 @@
 header {
+    color: white;
     font-size: 40px;
+    padding: 10px;
 }
 
 footer {
     background-color: orange;
 }
 
-
+/* MAIN CONTAINERS
+the following are the styles for the main container holders in the webpage*/
 .top_navigation {
-    background-color: green;
+    background-color: #1d1c1a;
     display: block;
 }
 
 .main_container {
-    border: 5px solid black;
     height: 100%;
     display: flex;
 }
@@ -22,19 +24,23 @@ footer {
     left: 20px;
     width: 10%;
     height: 100%;
-    background-color: red;
-    padding: 8px 0px;
+    background-color: #262522;
+    padding: 8px 0;
 }
 
 .content_container {
     width: 90%;
     height: 100%;
-    background-color: blue;
+    background-color: #312e2b;
 }
 
+/* SIDEBAR NAVIGATION CSS
+the following css properties address and contains the styling for the sidebar navigation*/
 a {
     display: block;
-    list-style-type: none;
+    color: white;
+    text-decoration: none;
+    padding: 8px;
 }
 
 #dropdown_content a{
@@ -42,9 +48,29 @@ a {
 }
 
 a:hover {
-    background-color: white;
+    background-color: #21201f;
 }
 
 .dropdown_container:hover #dropdown_content a {
     display: block;
+}
+
+h2 {
+    color: white;
+    padding: 15px;
+}
+
+table {
+    width: 98%;
+    border-collapse: collapse;
+    margin: auto;
+}
+
+table, th, td {
+    border: 1px solid black;
+    color: white;
+}
+
+td {
+    padding: 8px;
 }

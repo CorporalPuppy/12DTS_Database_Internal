@@ -1,4 +1,6 @@
-from flask import Flask, render_template
+from dataclasses import fields
+
+from flask import Flask, render_template, request
 import sqlite3
 from sqlite3 import Error
 
@@ -46,16 +48,45 @@ def render_home():  # put application's code here
     return render_template('home.html')
 
 
-@app.route('/openings')
+@app.route('/openings/')
 def render_openings():
-    query = "SELECT * FROM chess_openings"
-    openings = create_table(DATABASE, query)
-    for opening in range(len(openings)): #unpacks the list to 1 list composed of
-        for data in openings[opening]:
-            if  == 0:
+    """
+    This function is run as a hub for the main openings page.
+    Parameters are not included in this function.
+    :return: Renders and passes information to the html.
+    """
+    color_side = request.args.get('color_side')  # get the argument set in the href properties in the anchor tags
+    table_headers = ['opening_name', 'white_side', 'win_rate']
+    selected_columns = ", ".join(table_headers)
+    table_headers = ['Name', 'Board Side', 'Win Rate']
+    # The following will set argument obtained and use it on the query for specific case
+    if color_side == 'white':
+        query = "SELECT " + selected_columns + " FROM chess_openings WHERE white_side=1"
+        color_side = color_side.title()
+    elif color_side == 'black':
+        query = "SELECT " + selected_columns + " FROM chess_openings WHERE white_side=0"
+        color_side = color_side.title()
+    else:  # This occurs when there is no argument set
+        color_side = ''
+        query = "SELECT " + selected_columns + " FROM chess_openings"
 
+    raw_openings = create_table(DATABASE, query)
 
-    return render_template('openings.html', openings=openings)
+    # The following changes the list of data of 1 record which is a tuple into a list.
+    # We then modify the list to replace 1 with White and 0 for Black
+    # create a new list after converting the list back to a tuple
+    updated_openings = []
+    for opening in raw_openings:
+        data_list = list(opening)  # converts 1 record of an opening which is a tuple to a list
+        #  the following will check each data in the list for 1 or 0 and replace it with White or Black
+        for i in range(len(data_list)):
+            if data_list[i] == 1:
+                data_list[i] = "White"
+            elif data_list[i] == 0:
+                data_list[i] = "Black"
+        updated_openings.append(tuple(data_list))  # converts the list of data of 1 record back to tuple
+
+    return render_template('openings.html', openings=updated_openings, headers=table_headers, color_side=color_side)
 
 
 @app.route('/about')

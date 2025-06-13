@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 
 {% block main %}
+    <h2>{{ color_side }} Openings</h2>
     <table>
+    <tr>
+        {% for field in headers %}
+        <th>{{ field }}</th>
+        {% endfor %}
+    </tr>
+
     {% for opening in openings %}
     <tr>
         {% for data in opening %}
