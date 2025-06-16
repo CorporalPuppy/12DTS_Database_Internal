@@ -86,7 +86,15 @@ def render_openings():
                 data_list[i] = "Black"
         updated_openings.append(tuple(data_list))  # converts the list of data of 1 record back to tuple
 
-    return render_template('openings.html', openings=updated_openings, headers=table_headers, color_side=color_side)
+    return render_template('openings_list.html', openings=updated_openings, headers=table_headers, color_side=color_side)
+
+
+@app.route('/openings/<opening>')
+def render_detailed_opening(opening):
+    field_names = ["id", "opening_name", "white_side", "games_played", "eco_code", "last_played", "performance_rating", "average_rating", "win_rate", "draw_rate", "loss_rate"]
+    query = "SELECT * FROM chess_openings WHERE opening_name=?"
+    opening_details = create_table(DATABASE, query, field_parameters=opening)
+    return render_template('opening.html', details=opening_details, column_names=field_names)
 
 
 @app.route('/about')

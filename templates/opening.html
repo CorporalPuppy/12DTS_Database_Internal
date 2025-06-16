@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <table>
+    {% for i in range(column_names|length) %}
+    <tr>
+        <td>{{ column_names[i] }}</td>
+        <td>{{ details[0][i] }}</td>
+    </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

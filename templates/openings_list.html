@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <h2>{{ color_side }} Openings</h2>
+    <table>
+        <tr>
+            {% for field in headers %}
+            <th>{{ field }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for opening in openings %}
+        <tr>
+            {% for i in range(opening | length) %}
+                {% if opening[0] == opening[i] %}
+                <td><a href="/openings/{{ opening[i] }}">{{ opening[i] }}</a></td>
+                {% else %}
+                <td>{{ opening[i] }}</td>
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+
+{% endblock %}
