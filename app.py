@@ -76,6 +76,8 @@ def render_search_result():
     :return: a rendered page
     """
     search = request.form['search']  # contains the inputted words in the search bar
+    title = "Search Results for " + search
+
     query = "SELECT * FROM chess_openings WHERE "
 
     # The following is an addition to the query
@@ -95,37 +97,61 @@ def render_search_result():
         field_param.append(search)
     field_param = tuple(field_param)  # convert list to tuple
 
-    search_results = create_table(DATABASE, query, field_parameters=field_param)  # returns a list of openings that returns the results
+    search_results = create_table(DATABASE, query,
+                                  field_parameters=field_param)  # returns a list of openings that returns the results
     updated_results = get_updated_color_side(search_results)  # changes 1 to White and 0 to Black
-    return render_template('openings_list.html', openings=updated_results)
+    return render_template('openings_list.html', openings=updated_results, title=title)
+
+
+@app.route('/openings')
+def render_all_openings():
+    """
+    This function renders all the openings available in the database.
+    :return: Returns a rendered html file of all the openings.
+    """
+    title = "All Openings"
+
+    fields_included = []
+    for field in field_names:
+        if field != 'id':
+            fields_included.append(field)
+    fields_included = ", ".join(fields_included)
+
+    query = "SELECT " + fields_included + " FROM chess_openings"
+    openings = create_table(DATABASE, query)
+
+    return render_template('openings_list.html', openings=openings, headers=field_names[1:], title=title)
 
 
 @app.route('/openings/')
-def render_openings():
+def render_filtered_openings():
     """
-    This function is run as a hub for the main openings page.
+    This function is run as a hub or a main all openings for the main openings page.
     Parameters are not included in this function.
     :return: Renders and passes information to the html.
     """
-    color_side = request.args.get('color_side')  # get the argument set in the href properties in the anchor tags
-    table_headers = ['opening_name', 'white_side', 'win_rate']
-    selected_columns = ", ".join(table_headers)
-    table_headers = ['Name', 'Board Side', 'Win Rate']
-    # The following will set argument obtained and use it on the query for specific case
-    if color_side == 'white':
-        query = "SELECT " + selected_columns + " FROM chess_openings WHERE white_side=1"
-        color_side = color_side.title()
-    elif color_side == 'black':
-        query = "SELECT " + selected_columns + " FROM chess_openings WHERE white_side=0"
-        color_side = color_side.title()
-    else:  # This occurs when there is no argument set
-        color_side = ''
-        query = "SELECT " + selected_columns + " FROM chess_openings"
+    sort_type = request.args.get('color_side')  # get the argument set in the href properties in the anchor tags
+
+    # The immediate below if statement checks if there is a valid argument stated in the color_side
+    # It then follows up with a custom query if the argument set needs to be in Descending order
+    # Else if the argument is valid for color_side then we filter out the openings
+    if sort_type is None:
+        sort_type = request.args.get('sort')  # replace the sort_type with a valid argument
+
+        title = sort_type.strip("_")
+        print(title)
+
+        query = "SELECT opening_name, " + sort_type + " FROM chess_openings ORDER BY " + sort_type  # adds the sort attached to the query
+        # checks if the sort_type argument contains an argument that requires to be in DESC order
+        if sort_type in ['games_played', 'performance_rating', 'average_rating', 'win_rate', 'draw_rate', 'loss_rate']:
+            query = query + " DESC"
+    else:
+        query = "SELECT opening_name, white_side FROM chess_openings WHERE white_side= " + sort_type
 
     raw_openings = create_table(DATABASE, query)
-    updated_openings = get_updated_color_side(raw_openings)
+    updated_openings = get_updated_color_side(raw_openings)  # changes 1 to White and 0 to Black
 
-    return render_template('openings_list.html', openings=updated_openings, headers=table_headers, color_side=color_side)
+    return render_template('openings_list.html', openings=updated_openings, headers=["Opening Name", sort_type])
 
 
 @app.route('/openings/<opening>')
@@ -136,7 +162,7 @@ def render_detailed_opening(opening):
     :return: returns a rendered html file
     """
     query = "SELECT * FROM chess_openings WHERE opening_name=?"
-    opening_details = create_table(DATABASE, query, field_parameters=(opening, ))
+    opening_details = create_table(DATABASE, query, field_parameters=(opening,))
     updated_opening_data = get_updated_color_side(opening_details)  # changes 1 to white and 0 to black
 
     return render_template('opening.html', details=updated_opening_data, column_names=field_names)
