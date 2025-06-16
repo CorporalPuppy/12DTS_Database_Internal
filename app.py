@@ -1,5 +1,3 @@
-from dataclasses import fields
-
 from flask import Flask, render_template, request
 import sqlite3
 from sqlite3 import Error
@@ -37,7 +35,7 @@ def create_table(database, query, field_parameters=''):
     cur = con.cursor()
     # If there are specific filters set in the query we will run the special execute
     if field_parameters != '':
-        cur.execute(query, (field_parameters,))
+        cur.execute(query, field_parameters)
     else:
         cur.execute(query)
 
@@ -46,7 +44,7 @@ def create_table(database, query, field_parameters=''):
     return table
 
 
-def get_updated_nested_list(nested_list):
+def get_updated_color_side(nested_list):
     # The following changes the list of data of 1 record which is a tuple into a list.
     # We then modify the list to replace 1 with White and 0 for Black
     # create a new list after converting the list back to a tuple
@@ -73,22 +71,33 @@ def render_home():  # put application's code here
 
 @app.route('/search', methods=['GET', 'POST'])
 def render_search_result():
-    search = request.form['search']
+    """
+    renders a page that will contain the search results of the POST method.
+    :return: a rendered page
+    """
+    search = request.form['search']  # contains the inputted words in the search bar
     query = "SELECT * FROM chess_openings WHERE "
-    print(len(field_names))
+
+    # The following is an addition to the query
+    # We loop through all the field names and search every single one
     for i in range(len(field_names)):
-        if i == len(field_names) - 1:
+        if i == len(field_names) - 1:  # checks if it is the last field name to add
             query = query + field_names[i] + " like ?"
         else:
             query = query + field_names[i] + " like ? OR "
-    search = "%" + search + "%"
-    field_param = ('wow')
-    for i in range(len(field_names)):
-        field_param = field_param + (field_names[i])
-        print(field_param)
-    print(field_param)
-    search_results = create_table(DATABASE, query, field_parameters=(search, search,))
-    print(query)
+
+    search = "%" + search + "%"  # contains the subject of the search
+
+    # The following code is intended to create 11 search values in a tuple
+    # This methods will create said tuple without manually typing 11 %search% values
+    field_param = []
+    for k in field_names:  # iterate through every single field
+        field_param.append(search)
+    field_param = tuple(field_param)  # convert list to tuple
+
+    search_results = create_table(DATABASE, query, field_parameters=field_param)  # returns a list of openings that returns the results
+    updated_results = get_updated_color_side(search_results)  # changes 1 to White and 0 to Black
+    return render_template('openings_list.html', openings=updated_results)
 
 
 @app.route('/openings/')
@@ -114,7 +123,7 @@ def render_openings():
         query = "SELECT " + selected_columns + " FROM chess_openings"
 
     raw_openings = create_table(DATABASE, query)
-    updated_openings = get_updated_nested_list(raw_openings)
+    updated_openings = get_updated_color_side(raw_openings)
 
     return render_template('openings_list.html', openings=updated_openings, headers=table_headers, color_side=color_side)
 
@@ -127,8 +136,8 @@ def render_detailed_opening(opening):
     :return: returns a rendered html file
     """
     query = "SELECT * FROM chess_openings WHERE opening_name=?"
-    opening_details = create_table(DATABASE, query, field_parameters=opening)
-    updated_opening_data = get_updated_nested_list(opening_details)  # changes 1 to white and 0 to black
+    opening_details = create_table(DATABASE, query, field_parameters=(opening, ))
+    updated_opening_data = get_updated_color_side(opening_details)  # changes 1 to white and 0 to black
 
     return render_template('opening.html', details=updated_opening_data, column_names=field_names)
 
