@@ -55,6 +55,8 @@ a:hover {
     display: block;
 }
 
+/* OPENING SPECIFIC PAGE DETAILS
+the following css is for the opening specific display ifnormation*/
 h2 {
     color: white;
     padding: 15px;
@@ -74,3 +76,5 @@ table, th, td {
 td {
     padding: 8px;
 }
+
+/* */

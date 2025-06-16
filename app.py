@@ -7,6 +7,9 @@ from sqlite3 import Error
 app = Flask(__name__)
 DATABASE = 'Chess Openings'
 
+field_names = ["id", "opening_name", "white_side", "games_played", "eco_code", "last_played", "performance_rating",
+               "average_rating", "win_rate", "draw_rate", "loss_rate"]  # list of all the column names in the database
+
 
 def create_connection(db_file):
     """
@@ -43,9 +46,49 @@ def create_table(database, query, field_parameters=''):
     return table
 
 
+def get_updated_nested_list(nested_list):
+    # The following changes the list of data of 1 record which is a tuple into a list.
+    # We then modify the list to replace 1 with White and 0 for Black
+    # create a new list after converting the list back to a tuple
+    updated_nested_list = []
+    for row in nested_list:
+        data_list = list(row)  # converts 1 record of an opening which is a tuple to a list
+
+        #  the following will check each data in the list for 1 or 0 and replace it with White or Black
+        for i in range(len(data_list)):
+            if data_list[i] == 1:
+                data_list[i] = "White"
+            elif data_list[i] == 0:
+                data_list[i] = "Black"
+
+        updated_nested_list.append(tuple(data_list))  # converts the list of data of 1 record back to tuple
+
+    return updated_nested_list
+
+
 @app.route('/')
 def render_home():  # put application's code here
     return render_template('home.html')
+
+
+@app.route('/search', methods=['GET', 'POST'])
+def render_search_result():
+    search = request.form['search']
+    query = "SELECT * FROM chess_openings WHERE "
+    print(len(field_names))
+    for i in range(len(field_names)):
+        if i == len(field_names) - 1:
+            query = query + field_names[i] + " like ?"
+        else:
+            query = query + field_names[i] + " like ? OR "
+    search = "%" + search + "%"
+    field_param = ('wow')
+    for i in range(len(field_names)):
+        field_param = field_param + (field_names[i])
+        print(field_param)
+    print(field_param)
+    search_results = create_table(DATABASE, query, field_parameters=(search, search,))
+    print(query)
 
 
 @app.route('/openings/')
@@ -71,30 +114,23 @@ def render_openings():
         query = "SELECT " + selected_columns + " FROM chess_openings"
 
     raw_openings = create_table(DATABASE, query)
-
-    # The following changes the list of data of 1 record which is a tuple into a list.
-    # We then modify the list to replace 1 with White and 0 for Black
-    # create a new list after converting the list back to a tuple
-    updated_openings = []
-    for opening in raw_openings:
-        data_list = list(opening)  # converts 1 record of an opening which is a tuple to a list
-        #  the following will check each data in the list for 1 or 0 and replace it with White or Black
-        for i in range(len(data_list)):
-            if data_list[i] == 1:
-                data_list[i] = "White"
-            elif data_list[i] == 0:
-                data_list[i] = "Black"
-        updated_openings.append(tuple(data_list))  # converts the list of data of 1 record back to tuple
+    updated_openings = get_updated_nested_list(raw_openings)
 
     return render_template('openings_list.html', openings=updated_openings, headers=table_headers, color_side=color_side)
 
 
 @app.route('/openings/<opening>')
 def render_detailed_opening(opening):
-    field_names = ["id", "opening_name", "white_side", "games_played", "eco_code", "last_played", "performance_rating", "average_rating", "win_rate", "draw_rate", "loss_rate"]
+    """
+    This function is designed to display more information on the opening in a separate page.
+    :param opening: contains the name of the opening
+    :return: returns a rendered html file
+    """
     query = "SELECT * FROM chess_openings WHERE opening_name=?"
     opening_details = create_table(DATABASE, query, field_parameters=opening)
-    return render_template('opening.html', details=opening_details, column_names=field_names)
+    updated_opening_data = get_updated_nested_list(opening_details)  # changes 1 to white and 0 to black
+
+    return render_template('opening.html', details=updated_opening_data, column_names=field_names)
 
 
 @app.route('/about')
