@@ -96,11 +96,13 @@ def render_search_result():
 
     stringed_fields = ""
     for field in field_names[1:]:
-        stringed_fields = stringed_fields + field
+        if field == field_names[-1]:
+            stringed_fields = stringed_fields + " " + field
+        else:
+         stringed_fields = stringed_fields + " " + field + ","
 
-    query = "SELECT " + stringed_fields " FROM chess_openings WHERE"
-    query = "SELECT * FROM chess_openings WHERE "
-
+    query = "SELECT" + stringed_fields + " FROM chess_openings WHERE "
+    print(query)
     # The following is an addition to the query
     # We loop through all the field names and search every single one
     for i in range(len(field_names)):
@@ -119,11 +121,10 @@ def render_search_result():
         field_param.append(search)
     field_param = tuple(field_param)  # convert list to tuple
 
-    search_results = create_table(DATABASE, query,
-                                  field_parameters=field_param)  # returns a list of openings that returns the results
+    search_results = create_table(DATABASE, query, field_parameters=field_param)  # returns a list of openings that returns the results
     updated_results = get_updated_color_side(search_results)  # changes 1 to White and 0 to Black
 
-    proper_field_names = get_proper_field_names(field_names)
+    proper_field_names = get_proper_field_names(field_names[1:])
     return render_template('openings_list.html', openings=updated_results, title=title, headers=proper_field_names)
 
 
@@ -176,10 +177,8 @@ def render_filtered_openings():
     else:
         query = "SELECT opening_name, white_side FROM chess_openings WHERE white_side= " + sort_type
         if int(sort_type) == 1:
-            sort_type = "White"
             title = "White Openings"
         else:
-            sort_type = "Black"
             title = "Black Openings"
         header_title = "Color Side"
 
