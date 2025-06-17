@@ -94,12 +94,13 @@ def highlight_term(text, term):
     if index == -1:
         return text  # find() returns -1 if it cannot find the term in the text
 
-    before_term = text[:index]
-    matched_term = text[index:index + len(term)]
-    after_term = text[index + len(term):]
+    # splits the 3 parts of the line into 3 different parts
+    before_term = text[:index]  # content before the match
+    matched_term = text[index:index + len(term)]  # the matched content
+    after_term = text[index + len(term):]  # the conent after the match
 
     final_result = before_term + f"<span class='highlight'>{matched_term}</span>" + after_term
-    print(final_result)
+
     return final_result
 @app.route('/')
 def render_home():  # put application's code here
@@ -151,6 +152,7 @@ def render_search_result():
     for opening in updated_results:
         new_opening = []
         for data in opening:
+            # checks if search condition can be found in any of the result from the query
             if (search.strip("%")).lower() in (str(data)).lower():
                 new_opening.append(highlight_term(str(data), str(search)))
             else:
