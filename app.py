@@ -64,6 +64,22 @@ def get_updated_color_side(nested_list):
     return updated_nested_list
 
 
+def get_proper_display_name(text):
+    stripped_text = text.replace("_", " ")
+    final_text = stripped_text.title()
+
+    return final_text
+
+
+def get_proper_field_names(column_list):
+    updated_column_list = []
+    for column in column_list:
+        updated_column = get_proper_display_name(column)
+        updated_column_list.append(updated_column)
+
+    return updated_column_list
+
+
 @app.route('/')
 def render_home():  # put application's code here
     return render_template('home.html')
@@ -76,31 +92,39 @@ def render_search_result():
     :return: a rendered page
     """
     search = request.form['search']  # contains the inputted words in the search bar
-    title = "Search Results for " + search
+    title = "Search Results for '" + search + "'"
 
+    stringed_fields = ""
+    for field in field_names[1:]:
+        stringed_fields = stringed_fields + field
+
+    query = "SELECT " + stringed_fields " FROM chess_openings WHERE"
     query = "SELECT * FROM chess_openings WHERE "
 
     # The following is an addition to the query
     # We loop through all the field names and search every single one
     for i in range(len(field_names)):
-        if i == len(field_names) - 1:  # checks if it is the last field name to add
-            query = query + field_names[i] + " like ?"
-        else:
-            query = query + field_names[i] + " like ? OR "
+        if field_names[i] != field_names[0]:
+            if i == len(field_names) - 1:  # checks if it is the last field name to add
+                query = query + field_names[i] + " like ?"
+            else:
+                query = query + field_names[i] + " like ? OR "
 
     search = "%" + search + "%"  # contains the subject of the search
 
     # The following code is intended to create 11 search values in a tuple
     # This methods will create said tuple without manually typing 11 %search% values
     field_param = []
-    for k in field_names:  # iterate through every single field
+    for k in range(len(field_names) - 1):  # iterate through every single field
         field_param.append(search)
     field_param = tuple(field_param)  # convert list to tuple
 
     search_results = create_table(DATABASE, query,
                                   field_parameters=field_param)  # returns a list of openings that returns the results
     updated_results = get_updated_color_side(search_results)  # changes 1 to White and 0 to Black
-    return render_template('openings_list.html', openings=updated_results, title=title)
+
+    proper_field_names = get_proper_field_names(field_names)
+    return render_template('openings_list.html', openings=updated_results, title=title, headers=proper_field_names)
 
 
 @app.route('/openings')
@@ -119,8 +143,11 @@ def render_all_openings():
 
     query = "SELECT " + fields_included + " FROM chess_openings"
     openings = create_table(DATABASE, query)
+    updated_openings = get_updated_color_side(openings)
 
-    return render_template('openings_list.html', openings=openings, headers=field_names[1:], title=title)
+    proper_field_names = get_proper_field_names(field_names[1:])
+
+    return render_template('openings_list.html', openings=updated_openings, headers=proper_field_names, title=title)
 
 
 @app.route('/openings/')
@@ -138,20 +165,28 @@ def render_filtered_openings():
     if sort_type is None:
         sort_type = request.args.get('sort')  # replace the sort_type with a valid argument
 
-        title = sort_type.strip("_")
-        print(title)
+        title = get_proper_display_name(sort_type)
 
         query = "SELECT opening_name, " + sort_type + " FROM chess_openings ORDER BY " + sort_type  # adds the sort attached to the query
         # checks if the sort_type argument contains an argument that requires to be in DESC order
         if sort_type in ['games_played', 'performance_rating', 'average_rating', 'win_rate', 'draw_rate', 'loss_rate']:
             query = query + " DESC"
+
+        header_title = title
     else:
         query = "SELECT opening_name, white_side FROM chess_openings WHERE white_side= " + sort_type
+        if int(sort_type) == 1:
+            sort_type = "White"
+            title = "White Openings"
+        else:
+            sort_type = "Black"
+            title = "Black Openings"
+        header_title = "Color Side"
 
     raw_openings = create_table(DATABASE, query)
     updated_openings = get_updated_color_side(raw_openings)  # changes 1 to White and 0 to Black
 
-    return render_template('openings_list.html', openings=updated_openings, headers=["Opening Name", sort_type])
+    return render_template('openings_list.html', openings=updated_openings, headers=["Opening Name", header_title], title=title)
 
 
 @app.route('/openings/<opening>')
@@ -165,7 +200,9 @@ def render_detailed_opening(opening):
     opening_details = create_table(DATABASE, query, field_parameters=(opening,))
     updated_opening_data = get_updated_color_side(opening_details)  # changes 1 to white and 0 to black
 
-    return render_template('opening.html', details=updated_opening_data, column_names=field_names)
+    proper_field_names = get_proper_field_names(field_names)
+
+    return render_template('opening.html', details=updated_opening_data, column_names=proper_field_names)
 
 
 @app.route('/about')
