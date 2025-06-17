@@ -13,9 +13,9 @@
         <tr>
             {% for i in range(opening | length) %}
                 {% if opening[0] == opening[i] %}
-                <td><a href="/openings/{{ opening[i] }}">{{ opening[i] }}</a></td>
+                <td><a href="/openings/{{ opening[i] }}">{{ opening[i] | safe}}</a></td>
                 {% else %}
-                <td>{{ opening[i] }}</td>
+                <td>{{ opening[i] | safe}}</td>
                 {% endif %}
             {% endfor %}
         </tr>

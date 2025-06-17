@@ -80,6 +80,27 @@ def get_proper_field_names(column_list):
     return updated_column_list
 
 
+def highlight_term(text, term):
+    """
+    This function is made to
+    :param text: The text that contains the thing we want to highlight
+    :param term: The thing we want to highlight
+    :return:
+    """
+    lower_text = text.lower()
+    lower_term = term.lower().strip("%")
+
+    index = lower_text.find(lower_term)  # gets the index of where the term starts at in the text
+    if index == -1:
+        return text  # find() returns -1 if it cannot find the term in the text
+
+    before_term = text[:index]
+    matched_term = text[index:index + len(term)]
+    after_term = text[index + len(term):]
+
+    final_result = before_term + f"<span class='highlight'>{matched_term}</span>" + after_term
+    print(final_result)
+    return final_result
 @app.route('/')
 def render_home():  # put application's code here
     return render_template('home.html')
@@ -102,7 +123,7 @@ def render_search_result():
          stringed_fields = stringed_fields + " " + field + ","
 
     query = "SELECT" + stringed_fields + " FROM chess_openings WHERE "
-    print(query)
+
     # The following is an addition to the query
     # We loop through all the field names and search every single one
     for i in range(len(field_names)):
@@ -123,9 +144,20 @@ def render_search_result():
 
     search_results = create_table(DATABASE, query, field_parameters=field_param)  # returns a list of openings that returns the results
     updated_results = get_updated_color_side(search_results)  # changes 1 to White and 0 to Black
-
     proper_field_names = get_proper_field_names(field_names[1:])
-    return render_template('openings_list.html', openings=updated_results, title=title, headers=proper_field_names)
+
+    # Highlight the specific words that match the search
+    highlighted_results = []
+    for opening in updated_results:
+        new_opening = []
+        for data in opening:
+            if (search.strip("%")).lower() in (str(data)).lower():
+                new_opening.append(highlight_term(str(data), str(search)))
+            else:
+                new_opening.append(data)
+        highlighted_results.append(new_opening)
+
+    return render_template('openings_list.html', openings=highlighted_results, title=title, headers=proper_field_names, search_term=request.form['search'])
 
 
 @app.route('/openings')
