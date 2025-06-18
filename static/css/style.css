@@ -3,8 +3,9 @@ body {
 }
 header {
     color: white;
-    font-size: 40px;
+    font-size: 60px;
     padding: 10px;
+    text-align: center;
 }
 
 footer {
@@ -59,9 +60,17 @@ a:hover {
     display: block;
 }
 
+#search {
+    width: 90%;
+}
+
+form {
+    padding: 15px 5px;
+}
+
 /* OPENING SPECIFIC PAGE DETAILS
-the following css is for the opening specific display ifnormation*/
-h2 {
+the following css is for the opening specific display information*/
+h1 {
     color: white;
     padding: 15px;
 }
@@ -87,3 +96,21 @@ td {
     font-weight: bold;
     color: black;
 }
+
+/* HOME PAGE RELATED CSS
+the following css is for the home page*/
+p {
+    color: white;
+    font-size: 20px;
+}
+img {
+    padding: 10px;
+    width:  250px;
+    display: inline-block;
+}
+
+h1, h2, h3 {
+    color: white;
+    padding: 10px;
+}
+

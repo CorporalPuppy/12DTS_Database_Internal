@@ -96,12 +96,14 @@ def highlight_term(text, term):
 
     # splits the 3 parts of the line into 3 different parts
     before_term = text[:index]  # content before the match
-    matched_term = text[index:index + len(term)]  # the matched content
-    after_term = text[index + len(term):]  # the conent after the match
+    matched_term = text[index:index + len(term.strip("%"))]  # the matched content
+    after_term = text[index + len(term.strip("%")):]  # the content after the match
 
     final_result = before_term + f"<span class='highlight'>{matched_term}</span>" + after_term
 
     return final_result
+
+
 @app.route('/')
 def render_home():  # put application's code here
     return render_template('home.html')

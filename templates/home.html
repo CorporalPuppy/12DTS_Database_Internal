@@ -1,5 +1,40 @@
 {% extends "base.html" %}
 
 {% block main %}
-    <p>chess openings O-o</p>
+    <h1>The Chess Index</h1>
+    <h2>Our Purpose</h2>
+    <img src="/static/images/chessPieces.png">
+    <p style="display: inline-block">The Chess Index is a library of most if not ALL the chess openings that exists.</p>
+
+    <h2>Chess Categories Guide</h2>
+    <table>
+    <tr>
+        <th>Categories</th>
+        <th>Definitions</th>
+    </tr>
+    <tr>
+        <td>Opening Name</td>
+        <td>This will contain the name/title that the opening is most well known for</td>
+    </tr>
+    <tr>
+        <td>Color Side</td>
+        <td>Will specify which side of the board is this specific opening designed/used for</td>
+    </tr>
+    <tr>
+        <td>Games Played</td>
+        <td>Will show how many times professional players have played this opening</td>
+    </tr>
+    <tr>
+        <td>ECO Code</td>
+        <td>The Encyclopaedia of Chess Openings (ECO) is a reference work describing the state of opening theory in chess.</td>
+    </tr>
+    <tr>
+        <td>Last Played</td>
+        <td>Contains the date at which this opening was last played as of 2018</td>
+    </tr>
+    <tr>
+        <td>Performance Rating</td>
+        <td></td>
+    </tr>
+    </table>
 {% endblock %}
