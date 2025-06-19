@@ -3,8 +3,8 @@
 {% block main %}
     <h1>The Chess Index</h1>
     <h2>Our Purpose</h2>
-    <img src="/static/images/chessPieces.png">
-    <p style="display: inline-block">The Chess Index is a library of most if not ALL the chess openings that exists.</p>
+    <img src="/static/images/chessPieces.png" class="inline_container">
+    <p class="inline_container">The Chess Index is a library of most if not ALL the chess openings that exists.</p>
 
     <h2>Chess Categories Guide</h2>
     <table>
@@ -34,7 +34,19 @@
     </tr>
     <tr>
         <td>Performance Rating</td>
-        <td></td>
+        <td>Represents how well a player performed in a specific tournament or match, based on their results and the ratings of their opponents</td>
+    </tr>
+    <tr>
+        <td>Average Rating</td>
+        <td>Represents the average chess rating of players who has played this opening.</td>
+    </tr>
+    <tr>
+        <td>Win, Draw, Loss Rate</td>
+        <td>Represents the percentage of game results the players who has played this opening had.</td>
     </tr>
     </table>
+
+    <h2>Our Purpose</h2>
+    <p>We at Rusted INC. have seen hundreds of persistent chess players that have fallen ill to lack of information on the Chess Opening they are currently using.
+        Our aim is to help raise awareness and knowledge of Chess Opening throughout the world using our limited knowledge.</p>
 {% endblock %}

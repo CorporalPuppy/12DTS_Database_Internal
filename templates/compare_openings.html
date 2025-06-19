@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block main %}
+    <div class="inline_container compare_container">
+    <h1>{{ details[0][1] }}</h1>
+
+    <table>
+    {% for i in range(column_names|length) %}
+    <tr>
+        <td>{{ column_names[i] }}</td>
+        <td>{{ details[0][i] }}</td>
+    </tr>
+        {% endfor %}
+    </table>
+    </div>
+
+    <div class="inline_container compare_container">
+    <h1>{{ details[1][1] }}</h1>
+    <table>
+    {% for i in range(column_names|length) %}
+    <tr>
+        <td>{{ column_names[i] }}</td>
+        <td>{{ details[1][i] }}</td>
+    </tr>
+        {% endfor %}
+    </table>
+    </div>
+{% endblock %}

@@ -10,6 +10,7 @@ header {
 
 footer {
     background-color: orange;
+    padding: 10px;
 }
 
 /* MAIN CONTAINERS
@@ -99,9 +100,24 @@ td {
 
 /* HOME PAGE RELATED CSS
 the following css is for the home page*/
+.inline_container {
+    display: inline-block;
+}
+
+.inline_container img{
+    width: 20%;
+}
+
+p.inline_container{
+    width: auto;
+}
+
 p {
     color: white;
     font-size: 20px;
+    padding: 10px;
+    width: 90%;
+    margin: auto;
 }
 img {
     padding: 10px;
@@ -114,3 +130,9 @@ h1, h2, h3 {
     padding: 10px;
 }
 
+.compare_container {
+    background-color: dimgrey;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 25px;
+}

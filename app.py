@@ -195,7 +195,6 @@ def render_filtered_openings():
     :return: Renders and passes information to the html.
     """
     sort_type = request.args.get('color_side')  # get the argument set in the href properties in the anchor tags
-
     # The immediate below if statement checks if there is a valid argument stated in the color_side
     # It then follows up with a custom query if the argument set needs to be in Descending order
     # Else if the argument is valid for color_side then we filter out the openings
@@ -238,6 +237,17 @@ def render_detailed_opening(opening):
     proper_field_names = get_proper_field_names(field_names)
 
     return render_template('opening.html', details=updated_opening_data, column_names=proper_field_names)
+
+
+@app.route('/statistics/')
+def render_statistics():
+    compare_condition = request.args.get('compare')
+
+    query = "SELECT * FROM chess_openings ORDER BY " + compare_condition + " DESC LIMIT 2"
+    compared_openings = create_table(DATABASE, query)
+    updated_openings = get_updated_color_side(compared_openings)
+
+    return render_template('compare_openings.html', details=updated_openings, column_names=field_names)
 
 
 @app.route('/about')
