@@ -280,7 +280,9 @@ def render_about():
     renders the about page
     :return:
     """
-    return render_template('about.html')
+    query = "SELECT role, name FROM website_credits"
+    credit_table = create_table(DATABASE, query)
+    return render_template('about.html', credits=credit_table)
 
 
 if __name__ == '__main__':

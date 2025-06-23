@@ -1,5 +1,16 @@
 {% extends "base.html" %}
 
 {% block main %}
-<h3
+    <h1>CREDITS</h1>
+    <table>
+    {% for credit in credits %}
+    <tr>
+        {% for data in credit %}
+        <td>
+            {{ data }}
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+    </table>
 {% endblock %}
