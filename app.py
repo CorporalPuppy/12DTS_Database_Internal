@@ -45,6 +45,11 @@ def create_table(database, query, field_parameters=''):
 
 
 def get_updated_color_side(nested_list):
+    """
+    This function gets results from a query and changes the color_side values from 1 to White and 0 to Black
+    :param nested_list: This contains the results from the query which is in the form of a Nested List
+    :return: Returns an updated Nested List that has been corrected and updated.
+    """
     # The following changes the list of data of 1 record which is a tuple into a list.
     # We then modify the list to replace 1 with White and 0 for Black
     # create a new list after converting the list back to a tuple
@@ -65,6 +70,11 @@ def get_updated_color_side(nested_list):
 
 
 def get_proper_display_name(text):
+    """
+    Formats the text by removing underscores and spaces.
+    :param text: Contains the text that we would like to format
+    :return: Returns a formatted text.
+    """
     stripped_text = text.replace("_", " ")
     final_text = stripped_text.title()
 
@@ -72,9 +82,14 @@ def get_proper_display_name(text):
 
 
 def get_proper_field_names(column_list):
+    """
+    Formats the field names in the global variable
+    :param column_list: Contains the list of columns that we would format
+    :return: Returns a formatted list.
+    """
     updated_column_list = []
     for column in column_list:
-        updated_column = get_proper_display_name(column)
+        updated_column = get_proper_display_name(column)  # strips underscores and spaces
         updated_column_list.append(updated_column)
 
     return updated_column_list
@@ -105,7 +120,11 @@ def highlight_term(text, term):
 
 
 @app.route('/')
-def render_home():  # put application's code here
+def render_home():
+    """
+    Renders the welcome and main html.
+    :return: a rendered html
+    """
     return render_template('home.html')
 
 
@@ -241,18 +260,27 @@ def render_detailed_opening(opening):
 
 @app.route('/statistics/')
 def render_statistics():
+    """
+    renders the comparison pages by stated arguments
+    :return:
+    """
     compare_condition = request.args.get('compare')
 
     query = "SELECT * FROM chess_openings ORDER BY " + compare_condition + " DESC LIMIT 2"
     compared_openings = create_table(DATABASE, query)
     updated_openings = get_updated_color_side(compared_openings)
 
-    return render_template('compare_openings.html', details=updated_openings, column_names=field_names)
+    proper_field_names = get_proper_field_names(field_names)
+    return render_template('compare_openings.html', details=updated_openings, column_names=proper_field_names)
 
 
 @app.route('/about')
 def render_about():
-    return render_template('base.html')
+    """
+    renders the about page
+    :return:
+    """
+    return render_template('about.html')
 
 
 if __name__ == '__main__':

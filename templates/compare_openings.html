@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 
 {% block main %}
+    <div id="main_statistics_container">
+
     <div class="inline_container compare_container">
     <h1>{{ details[0][1] }}</h1>
 
@@ -24,5 +26,7 @@
     </tr>
         {% endfor %}
     </table>
+    </div>
+
     </div>
 {% endblock %}
